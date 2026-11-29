@@ -1,3 +1,5 @@
+import { asset } from "@/lib/media";
+
 // Imagem WebP com srcset (640/1280/1920), lazy loading e dimensões fixas (CLS).
 type Props = {
   name: string; // arquivo em /public/images sem extensão
@@ -13,8 +15,8 @@ export default function Picture({ name, alt, sizes = "100vw", className, width =
   return (
     <img
       className={className}
-      src={`/images/${name}.webp`}
-      srcSet={`/images/${name}-640.webp 640w, /images/${name}.webp 1600w`}
+      src={asset(`/images/${name}.webp`)}
+      srcSet={`${asset(`/images/${name}-640.webp`)} 640w, ${asset(`/images/${name}.webp`)} 1600w`}
       sizes={sizes}
       width={width}
       height={height}

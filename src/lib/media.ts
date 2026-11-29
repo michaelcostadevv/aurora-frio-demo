@@ -22,11 +22,15 @@ export function canPlayVideo(): boolean {
   return !prefersReducedMotion() && !isSlowConnection() && !motionPaused();
 }
 
+/** Prefixo do site (basePath) para arquivos de /public usados fora do next/link. */
+export const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+export const asset = (p: string) => `${BASE}${p}`;
+
 export const MOTION_EVENT = "aurora:motion";
 
 /** Caminhos padronizados de mídia gerada no Google Flow. */
-export const videoSrc = (name: string) => ({ webm: `/video/${name}.webm`, mp4: `/video/${name}.mp4` });
+export const videoSrc = (name: string) => ({ webm: asset(`/video/${name}.webm`), mp4: asset(`/video/${name}.mp4`) });
 export const posterSrc = (name: string) => ({
-  src: `/images/posters/${name}.webp`,
-  srcSet: `/images/posters/${name}-640.webp 640w, /images/posters/${name}.webp 1280w`,
+  src: asset(`/images/posters/${name}.webp`),
+  srcSet: `${asset(`/images/posters/${name}-640.webp`)} 640w, ${asset(`/images/posters/${name}.webp`)} 1280w`,
 });

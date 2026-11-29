@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   applicationName: company.name,
   openGraph: { locale: "pt_BR", siteName: company.name, images: [OG_IMAGE] },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/favicon.svg` },
   formatDetection: { telephone: false },
 };
 

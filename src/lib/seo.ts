@@ -2,9 +2,10 @@
 import type { Metadata } from "next";
 import { company, rating, testimonials, type Service } from "@/data/demo";
 
-export const OG_IMAGE = { url: "/images/imagem-og.webp", width: 1200, height: 630, alt: "Aurora Frio Climatização — ar-condicionado e refrigeração em Salvador (demonstração)" };
-
 export const abs = (path: string) => `${company.url}${path === "/" ? "" : path}`;
+
+// URL absoluta (inclui o basePath do GitHub Pages, que já faz parte de company.url).
+export const OG_IMAGE = { url: abs("/images/imagem-og.webp"), width: 1200, height: 630, alt: "Aurora Frio Climatização — ar-condicionado e refrigeração em Salvador (demonstração)" };
 
 /** Metadata única por página: title ≤ 60, description ≤ 155, canonical e OG/Twitter. */
 export function pageMeta({ title, description, path, type = "website" }: { title: string; description: string; path: string; type?: "website" | "article" }): Metadata {
@@ -40,7 +41,7 @@ export function businessLd() {
     url: company.url,
     telephone: company.phoneE164,
     email: company.email,
-    image: abs(OG_IMAGE.url),
+    image: OG_IMAGE.url,
     priceRange: "$$",
     foundingDate: String(company.foundedYear),
     address: {

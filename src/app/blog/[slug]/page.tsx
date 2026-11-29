@@ -37,7 +37,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           headline: p.title,
           description: p.metaDescription,
           datePublished: p.date,
-          image: abs(img.src),
+          image: abs(`/images/posters/${p.image}.webp`),
           mainEntityOfPage: abs(`/blog/${p.slug}`),
           author: { "@type": "Organization", name: company.name },
           publisher: { "@id": `${company.url}/#empresa` },
