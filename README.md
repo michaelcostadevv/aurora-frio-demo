@@ -1,5 +1,7 @@
 # Aurora Frio Climatização — site de demonstração
 
+**Site no ar:** https://michaelcostadevv.github.io/aurora-frio-demo/
+
 Site institucional **de demonstração** de uma empresa **fictícia** de refrigeração e climatização em Salvador (BA). Serve para apresentar a profissionais e empresas do setor como pode ficar o site deles. Toda a parte visual (vídeos e imagens) foi gerada no **Google Flow**. Não há 3D, WebGL nem canvas: o movimento é só 2D (CSS, GSAP e vídeo controlado pelo scroll).
 
 ---
